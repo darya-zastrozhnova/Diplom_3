@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: ru.yandex.practicum.tests.RegistrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.77 s <<< FAILURE! - in ru.yandex.practicum.tests.RegistrationTest
+registrationUserTest(ru.yandex.practicum.tests.RegistrationTest)  Time elapsed: 1.909 s  <<< ERROR!
+java.lang.IllegalStateException: Response is not initialized. Did you call createUser or login?
+	at ru.yandex.practicum.tests.RegistrationTest.registrationUserTest(RegistrationTest.java:53)
+

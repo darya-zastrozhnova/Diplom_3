@@ -1,0 +1,11 @@
+ru\yandex\practicum\ui\page\object\PasswordRecoveryPage.class
+ru\yandex\practicum\utilits\BrowserUtilits.class
+ru\yandex\practicum\api\User.class
+ru\yandex\practicum\utilits\RestConfig.class
+ru\yandex\practicum\api\UserSteps.class
+ru\yandex\practicum\constans\Endpoints.class
+ru\yandex\practicum\ui\page\object\LoginPage.class
+ru\yandex\practicum\ui\page\object\HomePage.class
+ru\yandex\practicum\ui\page\object\RegistrationPage.class
+ru\yandex\practicum\utilits\ConfigReader.class
+ru\yandex\practicum\ui\page\object\PersonalAccountPage.class

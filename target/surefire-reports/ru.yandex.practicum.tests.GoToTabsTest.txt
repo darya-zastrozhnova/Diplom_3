@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: ru.yandex.practicum.tests.GoToTabsTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 29.198 s <<< FAILURE! - in ru.yandex.practicum.tests.GoToTabsTest
+goToStellarBurgersButtonClickFromPersonalAccountTest(ru.yandex.practicum.tests.GoToTabsTest)  Time elapsed: 11.773 s  <<< ERROR!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for url to be "https://stellarburgers.education-services.ru". Current url: "https://stellarburgers.education-services.ru/" (tried for 5 second(s) with 500 milliseconds interval)
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.27'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.108, chrome: {chromedriverVersion: 141.0.7390.78 (2b53b0e231fc..., userDataDir: C:\Users\D\AppData\Local\Te...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51098}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51098/devtoo..., se:cdpVersion: 141.0.7390.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 513486e33b7045189aa045b03fb21ab9
+	at ru.yandex.practicum.tests.GoToTabsTest.checkedGoToPage(GoToTabsTest.java:99)
+	at ru.yandex.practicum.tests.GoToTabsTest.goToStellarBurgersButtonClickFromPersonalAccountTest(GoToTabsTest.java:83)
+
+goToConstructorButtonClickFromPersonalAccountTest(ru.yandex.practicum.tests.GoToTabsTest)  Time elapsed: 8.807 s  <<< ERROR!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for url to be "https://stellarburgers.education-services.ru". Current url: "https://stellarburgers.education-services.ru/" (tried for 5 second(s) with 500 milliseconds interval)
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.27'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.108, chrome: {chromedriverVersion: 141.0.7390.78 (2b53b0e231fc..., userDataDir: C:\Users\D\AppData\Local\Te...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:7161}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:7161/devtool..., se:cdpVersion: 141.0.7390.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: b143a624dbd750c9297ec1b7921b6150
+	at ru.yandex.practicum.tests.GoToTabsTest.checkedGoToPage(GoToTabsTest.java:99)
+	at ru.yandex.practicum.tests.GoToTabsTest.goToConstructorButtonClickFromPersonalAccountTest(GoToTabsTest.java:75)
+
