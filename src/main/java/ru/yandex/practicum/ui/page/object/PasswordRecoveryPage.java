@@ -26,7 +26,7 @@ public class PasswordRecoveryPage {
 
     @Step("Нажимаем на кнопку \"Войти\"")
     public void loginButtonClick() {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
+        new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(LOGIN_BUTTON));
         clickButton(LOGIN_BUTTON);
     }

@@ -2,6 +2,7 @@ package ru.yandex.practicum.ui.page.object;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -16,6 +17,7 @@ public class RegistrationPage {
     public RegistrationPage(WebDriver driver) {
         this.driver = driver;
     }
+
 
     //поле "Имя"
     private static final By NAME_FIELD = By.xpath(".//label[text()='Имя']/following-sibling::input");
@@ -32,12 +34,14 @@ public class RegistrationPage {
 
     //Клик
     private void clickButton(By element) {
-        driver.findElement(element).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(element)).click();
     }
 
     //Ввод
     private void input(By element, String value) {
-        WebElement webElement = driver.findElement(element);
+        WebElement webElement = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(element));
         webElement.clear();
         webElement.sendKeys(value);
     }
@@ -67,13 +71,18 @@ public class RegistrationPage {
 
     @Step("Нажимаем на кнопку \"Войти\"")
     public void loginButtonClick() {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.visibilityOfElementLocated(LOGIN_BUTTON));
         clickButton(LOGIN_BUTTON);
     }
 
     @Step("Находим элемент ERROR_PASSWORD_TEXT")
-    public WebElement findElementErrorPassword() {
-        return driver.findElement(ERROR_PASSWORD_TEXT);
+    public boolean isErrorPasswordVisible() {
+        try {
+            WebElement errorMessage = new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(ExpectedConditions.visibilityOfElementLocated(ERROR_PASSWORD_TEXT));
+            return errorMessage.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
     }
+
 }

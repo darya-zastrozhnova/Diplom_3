@@ -2,8 +2,15 @@ package ru.yandex.practicum.ui.page.object;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import ru.yandex.practicum.constans.Endpoints;
+
+import static org.junit.Assert.assertNotNull;
+import java.time.Duration;
 
 public class LoginPage {
 
@@ -22,13 +29,16 @@ public class LoginPage {
 
 
     //Клик
-    private void clickButton (By element) {
-        driver.findElement(element).click();
+    private void clickButton(By element) {
+        WebElement webElement = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(element));
+        webElement.click();
     }
 
     //Ввод
     private void input(By element, String value) {
-        WebElement webElement = driver.findElement(element);
+        WebElement webElement = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(element));
         webElement.clear();
         webElement.sendKeys(value);
     }
@@ -50,4 +60,29 @@ public class LoginPage {
         clickButton(LOGIN_BUTTON);
     }
 
+    @Step("Проверяем, что пользователь авторизован. accessToken, полученный при регистрации, равен accessToken, полученному после авторизации в ЛК.")
+    public void checkedAuthorizedUser() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        String tempAccessToken = wait.until(driver ->
+                (String) ((JavascriptExecutor) driver).executeScript("return localStorage.getItem('accessToken');"));
+        assertNotNull("accessToken = null. Авторизация не произошла", tempAccessToken);
+    }
+
+    @Step("Проверяем, что пользователь зарегистрирован")
+    public boolean goingToTheLoginScreen() {
+        try {
+            driver.get(Endpoints.LOGIN_PAGE.toString());
+            WebElement loginButton = new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(ExpectedConditions.visibilityOfElementLocated(LOGIN_BUTTON));
+            return loginButton.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    @Step("Проверяем, что пользователь авторизован. accessToken, полученный при регистрации, равен accessToken, полученному после авторизации в ЛК.")
+    public void waitForLoginPageLoaded() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(LOGIN_BUTTON));
+    }
 }

@@ -2,12 +2,16 @@ package ru.yandex.practicum.ui.page.object;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class HomePage {
 
@@ -20,22 +24,18 @@ public class HomePage {
     private static final By LOGIN_ACCOUNT_BUTTON = By.xpath(".//button[text()='Войти в аккаунт']");
     private static final By PERSONAL_ACCOUNT_BUTTON = By.linkText("Личный Кабинет");
 
-    private static final By BUNS = By.xpath(".//span[text()='Булки']");
-    private static final By SAUCES = By.xpath(".//span[text()='Соусы']");
-    private static final By FILINGS = By.xpath(".//span[text()='Начинки']");
-
-    private static final By MAGNOLIA_BIO_CUTLET = By.xpath(".//img[@alt='Биокотлета из марсианской Магнолии']/..");
-    private static final By SAUCE_SPICY_X = By.xpath(".//img[@alt='Соус Spicy-X']/..");
-    private static final By FLUORESCENT_BUN_R2_D3 = By.xpath(".//img[@alt='Флюоресцентная булка R2-D3']/..");
+    private final By BUNS = By.xpath("//div[contains(@class, \"tab_tab\")]//span[contains(text(),\"Булки\")]//parent::div");
+    private final By SAUCES = By.xpath("//div[contains(@class, \"tab_tab\")]//span[contains(text(),\"Соусы\")]//parent::div");
+    private final By FILINGS = By.xpath("//div[contains(@class, \"tab_tab\")]//span[contains(text(),\"Начинки\")]//parent::div");
+    private final By CHOOSE_ACTIVE_TAB_LOCATOR = By.xpath("//section[contains(@class, \"BurgerIngredients_ingredients\")]//div[contains(@class, \"tab_tab_type_current\")]");
 
     public WebElement findElement (By element) {
         return driver.findElement(element);
     }
 
-    //Клик
     @Step("Клик на элемент")
     public void clickButton (By element) {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
+        new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.elementToBeClickable(element));
         driver.findElement(element).click();
     }
@@ -50,29 +50,40 @@ public class HomePage {
         clickButton(PERSONAL_ACCOUNT_BUTTON);
     }
 
-    @Step("Нажимаем на кнопку раздела конструктора бургеров")
-    public void clickBurgerBuilderSection(String sectionName) {
-        switch (sectionName) {
-            case "Булки":
-                clickButton(BUNS);
-            case "Соусы":
-                clickButton(SAUCES);
-            case "Начинки":
-                clickButton(FILINGS);
-        }
+    @Step("Переход к разделу «Булки» в конструкторе")
+    public final void chooseBun() {
+        WebElement element = driver.findElement(BUNS);
+        element.click();
+    }
+    @Step("Переход к разделу «Соусы» в конструкторе")
+    public final void chooseSauce() {
+        WebElement element = driver.findElement(SAUCES);
+        element.click();
+    }
+    @Step("Переход к разделу «Начинки» в конструкторе")
+    public final void chooseFilling() {
+        WebElement element = driver.findElement(FILINGS);
+        element.click();
     }
 
-    @Step("Находим проверяемый элемент")
-    public WebElement returnExpectedWebElement(String elementName) {
-        switch (elementName) {
-            case "Биокотлета из марсианской Магнолии":
-                return findElement(MAGNOLIA_BIO_CUTLET);
-            case "Соус Spicy-X":
-                return findElement(SAUCE_SPICY_X);
-            case "Флюоресцентная булка R2-D3":
-                return findElement(FLUORESCENT_BUN_R2_D3);
-            default:
-                throw new IllegalArgumentException("Неизвестный элемент: " + elementName);
-        }
+    @Step("Проверяем переход")
+    public void checkedGoToPage(String expectedUrl) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.urlToBe(expectedUrl));
+        String actualUrl = driver.getCurrentUrl();
+        assertEquals("Открыта не та страница!", expectedUrl, actualUrl);
     }
+
+    @Step("Проверяем, что произошла деавторизация пользователя")
+    public void checkedUnauthorizedUser() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        boolean tempAccessToken = (boolean) wait.until(driver ->
+                ((JavascriptExecutor) driver).executeScript("return localStorage.getItem('accessToken') === null;"));
+        assertTrue("accessToken != null. Деавторизация не произошла", tempAccessToken);
+    }
+
+    public final WebElement getActiveChooseTab() {
+        return driver.findElement(CHOOSE_ACTIVE_TAB_LOCATOR);
+    }
+
 }

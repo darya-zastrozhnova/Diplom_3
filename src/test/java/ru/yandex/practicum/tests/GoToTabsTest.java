@@ -21,11 +21,6 @@ import ru.yandex.practicum.ui.page.object.PersonalAccountPage;
 import ru.yandex.practicum.utilits.BrowserUtilits;
 import ru.yandex.practicum.utilits.ConfigReader;
 
-import java.time.Duration;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-
 public class GoToTabsTest extends BaseTestApi {
 
     private BrowserUtilits browserUtilits;
@@ -63,7 +58,7 @@ public class GoToTabsTest extends BaseTestApi {
     @DisplayName("Проверка перехода по клику на «Личный кабинет»")
     public void goToPersonalAccountButtonClickTest() {
         homePage.personalAccountButtonClick();
-        checkedGoToPage(Endpoints.PERSONAL_ACCOUNT_PAGE.toString());
+        homePage.checkedGoToPage(Endpoints.PERSONAL_ACCOUNT_PAGE.toString());
     }
 
     @Test
@@ -72,7 +67,7 @@ public class GoToTabsTest extends BaseTestApi {
         homePage.personalAccountButtonClick();
         PersonalAccountPage personalAccountPage = new PersonalAccountPage(driver);
         personalAccountPage.constructorButtonClick();
-        checkedGoToPage(Endpoints.HOME_PAGE.toString());
+        homePage.checkedGoToPage(Endpoints.HOME_PAGE.toString());
     }
     @Test
     @DisplayName("Проверка перехода по клику на «Stellar Burgers» ")
@@ -80,7 +75,7 @@ public class GoToTabsTest extends BaseTestApi {
         homePage.personalAccountButtonClick();
         PersonalAccountPage personalAccountPage = new PersonalAccountPage(driver);
         personalAccountPage.stellarBurgersButtonClick();
-        checkedGoToPage(Endpoints.HOME_PAGE.toString());
+        homePage.checkedGoToPage(Endpoints.HOME_PAGE.toString());
     }
 
     @Test
@@ -90,24 +85,9 @@ public class GoToTabsTest extends BaseTestApi {
         PersonalAccountPage personalAccountPage = new PersonalAccountPage(driver);
         personalAccountPage.exitPersonalAccount();
         homePage.personalAccountButtonClick();
-        checkedUnauthorizedUser();
+        homePage.checkedUnauthorizedUser();
     }
 
-    @Step("Проверяем переход")
-    public void checkedGoToPage(String expectedUrl) {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.urlToBe(expectedUrl));
-        String actualUrl = driver.getCurrentUrl();
-        assertEquals("Открыта не та страница!", expectedUrl, actualUrl);
-    }
-
-    @Step("Проверяем, что произошла деавторизация пользователя")
-    public void checkedUnauthorizedUser() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        boolean tempAccessToken = (boolean) wait.until(driver ->
-                ((JavascriptExecutor) driver).executeScript("return localStorage.getItem('accessToken') === null;"));
-        assertTrue("accessToken != null. Деавторизация не произошла", tempAccessToken);
-    }
 
     @After
     public void tearDown() {

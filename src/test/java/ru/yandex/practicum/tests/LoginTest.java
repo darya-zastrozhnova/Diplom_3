@@ -9,6 +9,8 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import ru.yandex.practicum.api.User;
 import ru.yandex.practicum.api.UserSteps;
@@ -30,22 +32,22 @@ public class LoginTest extends BaseTestApi {
     private WebDriver driver;
     private final UserSteps userSteps = new UserSteps();
     private User user;
-
     private String accessToken;
+    private LoginPage loginPage;
 
     @Before
     public void before() {
         browserUtilits = new BrowserUtilits(ConfigReader.getProperty("browser"));
+        driver = browserUtilits.getDriver();
+        driver.manage().window().maximize();
         user = new User();
         user.setName(RandomStringUtils.randomAlphabetic(12));
         user.setEmail(RandomStringUtils.randomAlphanumeric(10) + "@example.com");
         user.setPassword(RandomStringUtils.randomAlphabetic(12));
+        loginPage = new LoginPage(driver);
         RestAssured.baseURI = Endpoints.HOME_PAGE.toString();
         userSteps.createUser(user);
         accessToken = userSteps.extractAccessToken();
-
-        driver = browserUtilits.getDriver();
-        driver.manage().window().maximize();
     }
 
     @Test
@@ -54,8 +56,8 @@ public class LoginTest extends BaseTestApi {
         driver.get(Endpoints.HOME_PAGE.toString());
         HomePage homePage = new HomePage(driver);
         homePage.loginAccountButtonClick();
-        authorization();
-        checkedAuthorizedUser();
+        loginPage.loginPersonalAccount(user.getEmail(), user.getPassword());
+        loginPage.checkedAuthorizedUser();
     }
 
     @Test
@@ -64,8 +66,8 @@ public class LoginTest extends BaseTestApi {
         driver.get(Endpoints.HOME_PAGE.toString());
         HomePage homePage = new HomePage(driver);
         homePage.personalAccountButtonClick();
-        authorization();
-        checkedAuthorizedUser();
+        loginPage.loginPersonalAccount(user.getEmail(), user.getPassword());
+        loginPage.checkedAuthorizedUser();
     }
 
     @Test
@@ -74,8 +76,8 @@ public class LoginTest extends BaseTestApi {
         driver.get(Endpoints.REGISTRATION_PAGE.toString());
         RegistrationPage registrationPage = new RegistrationPage(driver);
         registrationPage.loginButtonClick();
-        authorization();
-        checkedAuthorizedUser();
+        loginPage.loginPersonalAccount(user.getEmail(), user.getPassword());
+        loginPage.checkedAuthorizedUser();
     }
 
     @Test
@@ -84,22 +86,8 @@ public class LoginTest extends BaseTestApi {
         driver.get(Endpoints.PASSWORD_RECOVERY_PAGE.toString());
         PasswordRecoveryPage passwordRecoveryPage = new PasswordRecoveryPage(driver);
         passwordRecoveryPage.loginButtonClick();
-        authorization();
-        checkedAuthorizedUser();
-    }
-
-    @Step("Авторизация")
-    public void authorization() {
-        LoginPage loginPage = new LoginPage(driver);
         loginPage.loginPersonalAccount(user.getEmail(), user.getPassword());
-    }
-
-    @Step("Проверяем, что пользователь авторизован. accessToken, полученный при регистрации, равен accessToken, полученному после авторизации в ЛК.")
-    public void checkedAuthorizedUser() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        String tempAccessToken = wait.until(driver ->
-                (String) ((JavascriptExecutor) driver).executeScript("return localStorage.getItem('accessToken');"));
-        assertNotNull("accessToken = null. Авторизация не произошла", tempAccessToken);
+        loginPage.checkedAuthorizedUser();
     }
 
     @After
