@@ -11,11 +11,13 @@ public enum Endpoints {
     private final String url;
 
     Endpoints(String url) {
+
         this.url = url;
     }
 
     @Override
     public String toString() {
+
         return url;
     }
 }

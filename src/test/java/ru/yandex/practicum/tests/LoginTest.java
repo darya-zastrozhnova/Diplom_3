@@ -1,17 +1,12 @@
 package ru.yandex.practicum.tests;
 
-import io.qameta.allure.Step;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.RestAssured;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import ru.yandex.practicum.api.User;
 import ru.yandex.practicum.api.UserSteps;
 import ru.yandex.practicum.constans.Endpoints;
@@ -21,10 +16,6 @@ import ru.yandex.practicum.ui.page.object.PasswordRecoveryPage;
 import ru.yandex.practicum.ui.page.object.RegistrationPage;
 import ru.yandex.practicum.utilits.BrowserUtilits;
 import ru.yandex.practicum.utilits.ConfigReader;
-
-import java.time.Duration;
-
-import static org.junit.Assert.assertNotNull;
 
 public class LoginTest extends BaseTestApi {
 

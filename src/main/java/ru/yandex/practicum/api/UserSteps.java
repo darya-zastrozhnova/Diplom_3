@@ -13,8 +13,8 @@ public class UserSteps {
     public static final String LOGIN = "/api/auth/login";
 
     private Response response;
-//создание пользователя
-    @Step
+
+    @Step("создание пользователя")
     public ValidatableResponse createUser(User user) {
         response = given()
                 .body(user)
@@ -24,8 +24,8 @@ public class UserSteps {
                 .extract().response();
         return response.then();
     }
-    //получение accessToken
-    @Step
+
+    @Step("получение accessToken")
     public String extractAccessToken() {
         if (response == null) {
             throw new IllegalStateException("Response is not initialized. Did you call createUser or login?");
@@ -33,17 +33,8 @@ public class UserSteps {
         return response
                 .path("accessToken");
     }
-    //получение refreshToken
-    @Step
-    public String extractRefreshToken() {
-        if (response == null) {
-            throw new IllegalStateException("Response is not initialized. Did you call createUser or login?");
-        }
-        return response
-                .path("refreshToken");
-    }
-//Проверка успешной авторизации зарегистрированного пользователя
-    @Step
+
+    @Step("Проверка успешной авторизации зарегистрированного пользователя")
     public void checkedSuccessLoginResponse(Response response) {
 
         response
@@ -51,8 +42,8 @@ public class UserSteps {
                 .statusCode(SC_OK);
     }
 
-    //вход под существующим пользователем
-    @Step
+
+    @Step("вход под существующим пользователем")
     public ValidatableResponse login(User user) {
         return given()
                 .body(user)
@@ -61,18 +52,7 @@ public class UserSteps {
                 .then();
     }
 
-    //вход с неверным паролем
-//    @Step
-//    public ValidatableResponse wrongPassword(User user) {
-//        return given()
-//                .body(user)
-//                .when()
-//                .post(LOGIN)
-//                .then();
-//    }
-
-    //удаление пользователя
-    @Step
+    @Step("удаление пользователя")
     public ValidatableResponse deleteUser(String token) {
         return given()
                 .header("Authorization", token)

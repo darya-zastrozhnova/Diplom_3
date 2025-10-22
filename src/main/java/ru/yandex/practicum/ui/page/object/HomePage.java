@@ -7,9 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -55,11 +53,13 @@ public class HomePage {
         WebElement element = driver.findElement(BUNS);
         element.click();
     }
+
     @Step("Переход к разделу «Соусы» в конструкторе")
     public final void chooseSauce() {
         WebElement element = driver.findElement(SAUCES);
         element.click();
     }
+
     @Step("Переход к разделу «Начинки» в конструкторе")
     public final void chooseFilling() {
         WebElement element = driver.findElement(FILINGS);
@@ -82,7 +82,8 @@ public class HomePage {
         assertTrue("accessToken != null. Деавторизация не произошла", tempAccessToken);
     }
 
-    public final WebElement getActiveChooseTab() {
+    public final WebElement getActiveChooseTab()
+    {
         return driver.findElement(CHOOSE_ACTIVE_TAB_LOCATOR);
     }
 

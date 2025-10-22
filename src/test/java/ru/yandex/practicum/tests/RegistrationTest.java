@@ -16,8 +16,6 @@ import ru.yandex.practicum.ui.page.object.LoginPage;
 import ru.yandex.practicum.ui.page.object.RegistrationPage;
 import ru.yandex.practicum.utilits.BrowserUtilits;
 import ru.yandex.practicum.utilits.ConfigReader;
-
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class RegistrationTest extends BaseTestApi {
@@ -40,6 +38,7 @@ public class RegistrationTest extends BaseTestApi {
         registrationPage = new RegistrationPage(driver);
         RestAssured.baseURI = Endpoints.REGISTRATION_PAGE.toString();
         userSteps = new UserSteps();
+        loginPage = new LoginPage(driver);
 
     }
 
@@ -58,7 +57,8 @@ public class RegistrationTest extends BaseTestApi {
         loginPage = new LoginPage(driver);
         loginPage.waitForLoginPageLoaded();
         assertTrue("Должен отображаться экран логина после успешной регистрации", loginPage.goingToTheLoginScreen());
-    shouldDeleteUser = true;
+        loginPage.loginPersonalAccount(email, password);
+        shouldDeleteUser = true;
     }
 
 

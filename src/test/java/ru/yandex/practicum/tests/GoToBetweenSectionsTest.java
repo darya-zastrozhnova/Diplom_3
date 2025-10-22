@@ -11,8 +11,6 @@ import ru.yandex.practicum.utilits.BrowserUtilits;
 import ru.yandex.practicum.utilits.ConfigReader;
 import static org.junit.Assert.assertEquals;
 
-
-
 public class GoToBetweenSectionsTest {
 
     private BrowserUtilits browserUtilits;
