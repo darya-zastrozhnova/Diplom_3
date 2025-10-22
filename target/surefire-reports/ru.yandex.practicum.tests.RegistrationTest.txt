@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: ru.yandex.practicum.tests.RegistrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 14.178 s <<< FAILURE! - in ru.yandex.practicum.tests.RegistrationTest
+registrationUserTest(ru.yandex.practicum.tests.RegistrationTest)  Time elapsed: 2.127 s  <<< FAILURE!
+java.lang.AssertionError: 
+1 expectation failed.
+Expected status code <200> but was <403>.
+
+	at ru.yandex.practicum.tests.RegistrationTest.registrationUserTest(RegistrationTest.java:57)
+
